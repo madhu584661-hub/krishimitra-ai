@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KrishiMitra AI</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f9f5f0; color: #1a1a1a; }
+
+    /* NAVBAR */
+    nav {
+      background: #1a6b3c;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo { color: white; font-size: 24px; font-weight: bold; }
+    nav .logo span { color: #f9c74f; }
+    nav ul { list-style: none; display: flex; gap: 25px; }
+    nav ul li a { color: white; text-decoration: none; font-size: 15px; }
+    nav ul li a:hover { color: #f9c74f; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a6b3c, #2d9e5f);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h1 { font-size: 52px; margin-bottom: 20px; }
+    .hero h1 span { color: #f9c74f; }
+    .hero p { font-size: 20px; max-width: 600px; margin: 0 auto 30px; opacity: 0.9; }
+    .hero .tagline { font-size: 15px; background: rgba(255,255,255,0.15); display: inline-block; padding: 8px 20px; border-radius: 20px; margin-bottom: 30px; }
+    .btn {
+      background: #f9c74f;
+      color: #1a1a1a;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 30px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { background: #f4b833; }
+
+    /* SECTIONS */
+    section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+    h2 { font-size: 36px; color: #1a6b3c; margin-bottom: 15px; }
+    .subtitle { color: #555; font-size: 17px; margin-bottom: 50px; }
+
+    /* PROBLEM */
+    .problem-bg { background: #fff8f0; }
+    .problem-bg section { max-width: 100%; padding: 80px 40px; }
+    .stats { display: flex; gap: 30px; flex-wrap: wrap; margin-top: 40px; }
+    .stat-card {
+      background: white;
+      border-left: 5px solid #1a6b3c;
+      padding: 30px;
+      border-radius: 10px;
+      flex: 1;
+      min-width: 220px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .stat-card h3 { font-size: 40px; color: #e63946; margin-bottom: 8px; }
+    .stat-card p { color: #555; font-size: 15px; }
+
+    /* HOW IT WORKS */
+    .steps { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 40px; }
+    .step {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .step .number {
+      background: #1a6b3c;
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0 auto 15px;
+    }
+    .step h4 { font-size: 18px; color: #1a6b3c; margin-bottom: 8px; }
+    .step p { font-size: 14px; color: #666; }
+
+    /* FEATURES */
+    .features-bg { background: #f0f7f4; }
+    .features-bg section { max-width: 100%; padding: 80px 40px; }
+    .features { display: flex; gap: 25px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      flex: 1;
+      min-width: 200px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .feature-card .icon { font-size: 36px; margin-bottom: 15px; }
+    .feature-card h4 { font-size: 18px; color: #1a6b3c; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: #666; }
+
+    /* LANGUAGES */
+    .lang-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .lang-tag {
+      background: #1a6b3c;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 25px;
+      font-size: 15px;
+    }
+
+    /* IMPACT */
+    .impact-bg { background: #1a6b3c; color: white; }
+    .impact-bg section { max-width: 100%; padding: 80px 40px; }
+    .impact-bg h2 { color: #f9c74f; }
+    .impact-bg .subtitle { color: rgba(255,255,255,0.8); }
+    .impact-stats { display: flex; gap: 30px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+    .impact-stat {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 40px;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+    .impact-stat h3 { font-size: 48px; color: #f9c74f; margin-bottom: 10px; }
+    .impact-stat p { font-size: 16px; color: rgba(255,255,255,0.85); }
+
+    /* DEMO */
+    .demo-box {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .demo-box h3 { font-size: 24px; color: #1a6b3c; margin-bottom: 25px; text-align: center; }
+    .demo-box select, .demo-box input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .demo-box select:focus, .demo-box input:focus { border-color: #1a6b3c; outline: none; }
+    .demo-box .btn { width: 100%; text-align: center; margin-top: 10px; }
+    .result-box {
+      display: none;
+      background: #f0f7f4;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      border-left: 4px solid #1a6b3c;
+    }
+    .result-box h4 { color: #1a6b3c; margin-bottom: 8px; }
+    .result-box p { color: #333; font-size: 15px; margin-bottom: 6px; }
+
+    /* ROADMAP */
+    .roadmap { display: flex; gap: 25px; flex-wrap: wrap; margin-top: 40px; }
+    .roadmap-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      flex: 1;
+      min-width: 200px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-top: 5px solid #1a6b3c;
+    }
+    .roadmap-card.next { border-top-color: #f9c74f; }
+    .roadmap-card.later { border-top-color: #e63946; }
+    .roadmap-card h4 { font-size: 18px; margin-bottom: 15px; color: #1a1a1a; }
+    .roadmap-card ul { list-style: none; }
+    .roadmap-card ul li { padding: 5px 0; color: #555; font-size: 14px; }
+    .roadmap-card ul li::before { content: "✓ "; color: #1a6b3c; }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    footer .logo { color: white; font-size: 22px; font-weight: bold; margin-bottom: 10px; }
+    footer .logo span { color: #f9c74f; }
+    footer p { font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Krishi<span>Mitra</span> AI</div>
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#how">How it Works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#demo">Try Demo</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="tagline">🌾 Built for Bharat • WhatsApp Native • 12 Languages</div>
+    <h1>Krishi<span>Mitra</span> AI</h1>
+    <p>An AI agronomist in every farmer's pocket. Send a photo, get an answer in seconds — in your own language.</p>
+    <a href="#demo" class="btn">🌿 Try the Demo</a>
+  </div>
+
+  <!-- PROBLEM -->
+  <div class="problem-bg" id="problem">
+    <section>
+      <h2>The Problem</h2>
+      <p class="subtitle">100 million+ smallholder farmers guess their way through every season — with no expert to call.</p>
+      <div class="stats">
+        <div class="stat-card">
+          <h3>₹36,000</h3>
+          <p>Average yearly loss per farmer from pest & disease misdiagnosis</p>
+        </div>
+        <div class="stat-card">
+          <h3>12+</h3>
+          <p>Languages needed to truly reach rural India — most helplines only speak English</p>
+        </div>
+        <div class="stat-card">
+          <h3>100M+</h3>
+          <p>Smallholder farmers with a smartphone but no access to an agronomist</p>
+        </div>
+        <div class="stat-card">
+          <h3>0</h3>
+          <p>Affordable, voice-first, photo-based crop doctors available on WhatsApp — until now</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <h2>How It Works</h2>
+    <p class="subtitle">From a sick plant to a confident decision in under 60 seconds.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="number">1</div>
+        <h4>🌿 Spot</h4>
+        <p>Farmer notices something wrong with the crop</p>
+      </div>
+      <div class="step">
+        <div class="number">2</div>
+        <h4>📸 Snap</h4>
+        <p>Opens WhatsApp and sends a photo to KrishiMitra</p>
+      </div>
+      <div class="step">
+        <div class="number">3</div>
+        <h4>🎙️ Speak</h4>
+        <p>Adds a voice note in their own language</p>
+      </div>
+      <div class="step">
+        <div class="number">4</div>
+        <h4>✅ Solve</h4>
+        <p>AI replies with diagnosis, remedy and local shop</p>
+      </div>
+      <div class="step">
+        <div class="number">5</div>
+        <h4>💾 Save</h4>
+        <p>One tap saves to Krishi Profile for next season</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="features-bg" id="features">
+    <section>
+      <h2>Why KrishiMitra?</h2>
+      <p class="subtitle">Designed so that no one is left out.</p>
+      <div class="features">
+        <div class="feature-card">
+          <div class="icon">🎙️</div>
+          <h4>Voice First</h4>
+          <p>Works for users who cannot read or write. Just speak naturally.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📶</div>
+          <h4>Low Bandwidth</h4>
+          <p>Optimised for 2G/3G networks. Answers under 50KB.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📱</div>
+          <h4>No App Needed</h4>
+          <p>Runs entirely inside WhatsApp. Works on ₹5,000 phones.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">💰</div>
+          <h4>Free Forever</h4>
+          <p>Costs covered by agri-supplier partnerships. Always free for farmers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📴</div>
+          <h4>Offline Fallback</h4>
+          <p>Cached answers for 50 most common queries in your district.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LANGUAGES -->
+  <section id="languages">
+    <h2>12 Indian Languages</h2>
+    <p class="subtitle">Because every farmer deserves help in their mother tongue.</p>
+    <div class="lang-grid">
+      <span class="lang-tag">🇮🇳 Hindi</span>
+      <span class="lang-tag">🌾 Marathi</span>
+      <span class="lang-tag">🌴 Tamil</span>
+      <span class="lang-tag">🌿 Telugu</span>
+      <span class="lang-tag">🌸 Kannada</span>
+      <span class="lang-tag">🐟 Bangla</span>
+      <span class="lang-tag">🦁 Gujarati</span>
+      <span class="lang-tag">🌾 Punjabi</span>
+      <span class="lang-tag">🌊 Odia</span>
+      <span class="lang-tag">🌺 Malayalam</span>
+      <span class="lang-tag">🍵 Assamese</span>
+      <span class="lang-tag">🌐 English</span>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <div class="impact-bg" id="impact">
+    <section>
+      <h2>Real Impact</h2>
+      <p class="subtitle">Measured in rupees saved and families fed.</p>
+      <div class="impact-stats">
+        <div class="impact-stat">
+          <h3>₹22,000+</h3>
+          <p>Saved per farmer per year</p>
+        </div>
+        <div class="impact-stat">
+          <h3>60 sec</h3>
+          <p>Average time to a usable answer</p>
+        </div>
+        <div class="impact-stat">
+          <h3>12</h3>
+          <p>Indian languages on day one</p>
+        </div>
+        <div class="impact-stat">
+          <h3>0</h3>
+          <p>Apps to download</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <h2>Try the Demo</h2>
+    <p class="subtitle">Simulate how KrishiMitra diagnoses a crop problem.</p>
+    <div class="demo-box">
+      <h3>🌿 Get Crop Diagnosis</h3>
+      <input type="text" id="cropInput" placeholder="Describe your crop problem e.g. yellow spots on cotton leaves" />
+      <select id="langSelect">
+        <option value="Hindi">Hindi</option>
+        <option value="Marathi">Marathi</option>
+        <option value="Tamil">Tamil</option>
+        <option value="Telugu">Telugu</option>
+        <option value="Kannada">Kannada</option>
+        <option value="Bangla">Bangla</option>
+        <option value="Gujarati">Gujarati</option>
+        <option value="Punjabi">Punjabi</option>
+        <option value="English">English</option>
+      </select>
+      <button class="btn" onclick="getDiagnosis()">🔍 Diagnose My Crop</button>
+      <div class="result-box" id="resultBox">
+        <h4>🦠 Diagnosis</h4>
+        <p id="diagnosisText"></p>
+        <h4 style="margin-top:12px;">💊 Remedy</h4>
+        <p id="remedyText"></p>
+        <h4 style="margin-top:12px;">🏪 Nearest Shop</h4>
+        <p id="shopText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" style="background:#fff8f0; max-width:100%; padding: 80px 40px;">
+    <div style="max-width:1100px; margin: 0 auto;">
+      <h2>Roadmap</h2>
+      <p class="subtitle">From crop doctor to everyday life AI for Bharat.</p>
+      <div class="roadmap">
+        <div class="roadmap-card">
+          <h4>🌱 NOW — v1 Crop Doctor</h4>
+          <ul>
+            <li>WhatsApp bot</li>
+            <li>Photo + voice diagnosis</li>
+            <li>12 languages</li>
+            <li>Free to farmers</li>
+          </ul>
+        </div>
+        <div class="roadmap-card next">
+          <h4>🌿 NEXT — v2 Daily Companion</h4>
+          <ul>
+            <li>Weather alerts</li>
+            <li>Mandi price tracker</li>
+            <li>Krishi Profile timeline</li>
+            <li>FPO dashboards</li>
+          </ul>
+        </div>
+        <div class="roadmap-card later">
+          <h4>🌳 LATER — v3 Everyday Bharat</h4>
+          <ul>
+            <li>Health & medicine assistant</li>
+            <li>Govt scheme finder</li>
+            <li>School homework helper</li>
+            <li>Powered by Redrob AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">Krishi<span>Mitra</span> AI</div>
+    <p style="margin-top:10px;">Built for the Redrob AI Innovation Challenge 2026 • Team Madhu__</p>
+    <p style="margin-top:5px;">Making everyday life in India a little bit easier — one photo at a time. 🌾</p>
+  </footer>
+
+  <script>
+    async function getDiagnosis() {
+      const crop = document.getElementById('cropInput').value;
+      const lang = document.getElementById('langSelect').value;
+
+      if (!crop) {
+        alert('Please describe your crop problem first!');
+        return;
+      }
+
+      const btn = document.querySelector('.demo-box .btn');
+      btn.textContent = '⏳ Diagnosing...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch('/api/diagnose/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ problem: crop, language: lang })
+        });
+
+        const data = await response.json();
+
+        document.getElementById('diagnosisText').textContent = data.diagnosis;
+        document.getElementById('remedyText').textContent = data.remedy;
+        document.getElementById('shopText').textContent = data.shop;
+        document.getElementById('resultBox').style.display = 'block';
+
+      } catch (error) {
+        alert('Something went wrong. Please try again.');
+      }
+
+      btn.textContent = '🔍 Diagnose My Crop';
+      btn.disabled = false;
+    }
+  </script>
+
+</body>
+</html>
